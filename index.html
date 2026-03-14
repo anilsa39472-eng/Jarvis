@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS Multilingual AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #00d4ff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* The Glowing Arc Reactor */
+        .arc-reactor {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #00d4ff 10%, #002244 80%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00d4ff, inset 0 0 15px #000;
+            border: 4px solid #0056b3;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px #00d4ff; }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px #00d4ff; }
+            100% { transform: scale(1); box-shadow: 0 0 20px #00d4ff; }
+        }
+
+        /* Glassmorphism Terminal */
+        .terminal {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #00d4ff;
+            height: 60vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background: #00d4ff;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <header class="text-center mb-6">
+        <h1 class="text-2xl font-bold tracking-widest uppercase">Jarvis v2.0</h1>
+        <p class="text-xs text-blue-400">Sambalpuri | Odia | Hindi | English</p>
+    </header>
+
+    <div class="terminal mb-4" id="console">
+        <div class="text-green-400">[SYSTEM] Initialization complete...</div>
+        <div class="text-blue-300">[STATUS] All languages active. Ready for command.</div>
+        <div id="output"></div>
+        <span class="cursor"></span>
+    </div>
+
+    <div class="flex flex-col items-center gap-6">
+        <div class="arc-reactor" id="micBtn" onclick="startJarvis()"></div>
+        
+        <div class="w-full flex gap-2">
+            <input type="text" id="userInput" placeholder="Ask Jarvis (eg: Create a page...)" 
+                class="flex-1 bg-transparent border border-blue-500 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <button onclick="processCommand()" class="bg-blue-600 text-white px-4 rounded-lg">GO</button>
+        </div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        const userInput = document.getElementById('userInput');
+
+        // Typing effect for Jarvis
+        function jarvisSpeak(text) {
+            const div = document.createElement('div');
+            div.className = "mb-2 text-white";
+            div.innerHTML = `<span class="text-blue-500 font-bold">JARVIS:</span> `;
+            output.appendChild(div);
+            
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    div.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 30);
+                }
+            }
+            type();
+        }
+
+        function processCommand() {
+            const cmd = userInput.value.toLowerCase();
+            if (!cmd) return;
+
+            // Log User Command
+            const userDiv = document.createElement('div');
+            userDiv.className = "text-yellow-400 mb-1";
+            userDiv.innerText = "> " + userInput.value;
+            output.appendChild(userDiv);
+            userInput.value = "";
+
+            // Simple Logic for Multilingual Detection
+            if (cmd.includes("namaskar") || cmd.includes("kemti achho")) {
+                jarvisSpeak("Namaskar! Mu bhala achhi. Apanakara sahajya pain mu prastuta achhi.");
+            } 
+            else if (cmd.includes("code") || cmd.includes("app")) {
+                jarvisSpeak("Processing request... Initiating code generation for your new application.");
+                setTimeout(() => {
+                    jarvisSpeak("Structure created. Would you like me to deploy this to Netlify for you?");
+                }, 1500);
+            }
+            else {
+                jarvisSpeak("Command received. Analyzing data in English, Hindi, and Odia dialects...");
+            }
+        }
+
+        function startJarvis() {
+            jarvisSpeak("Listening... (Apan kahn kahiba ki? / Aap kya kehna chahte hain?)");
+        }
+    </script>
+</body>
+</html>
